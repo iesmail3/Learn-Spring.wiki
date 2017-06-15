@@ -46,3 +46,7 @@ This works when:
 ### Syntax of the autowire: 
 
 `<bean id="square" class="com.example.demo.Square" autowire="constructor"> </bean>`
+
+Why Autowiring might be a bad choice? 
+
+Though autowiring helps in reducing the amount code we have to write, it is not normally recommended to use it in large systems. This is because when it comes to debugging, it will be difficult to know what Spring is doing internally. On the other hand, if we have manually referenced our beans, then it's easy to figure out the problem. 
