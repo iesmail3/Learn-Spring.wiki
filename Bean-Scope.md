@@ -73,7 +73,12 @@ Notice that square2's points are **(0,0)** , and not **(-10, -10)**.
 
 This scope ties well with JSP servlets. 
 
-## Request Scope
+### Request Scope
 Creates a new bean per servlet request
 
+### Session Scope 
+Creates a new bean per session 
+
+### Global Session 
+New bean per HTTP Global Session 
  
