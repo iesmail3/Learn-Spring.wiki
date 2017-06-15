@@ -23,15 +23,7 @@
 
  
 
-Suppose you have a class called Square which has 4 point objects. The following code shows how to create a Sqaure bean without autoriwing. 
-
-## Square Bean Without Autowiring: 
-
-` <bean id="square" class="com.example.demo.Square">`
-	`<property name="pointA"   ref="pointA" ></property>`
-	`<property name="pointB"   ref="pointB" ></property>`
-	`<property name="pointC"   ref="pointC" ></property>`
-	`<property name="pointC"   ref="pointD" ></property> `
-`</bean>`
+ 
+ 
 
 
