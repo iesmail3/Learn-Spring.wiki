@@ -32,13 +32,13 @@ This shape class will be use to provide points and draw the point coordinates fo
 
 ## Shape bean definition in Spring.xml 
 
-` <bean id="shape" class="com.example.demo.Shape" abstract="true">`
-	        `<property name = "points"> `
-	        	`<list> `
-	        	     `<ref bean = "pointA" /> `
-	        	`</list>`
-	        `</property> `
-   `</bean>`
+> ` <bean id="shape" class="com.example.demo.Shape" abstract="true">`
+> 	        `<property name = "points"> `
+> 	        	`<list> `
+> 	        	     `<ref bean = "pointA" /> `
+> 	        	`</list>`
+> 	        `</property> `
+>    `</bean>`
 
 
 ## Rectangle bean definition in Spring.xml 
