@@ -84,3 +84,36 @@ Next, we have the DB configuration:
 		`<property name="username" value="imran" />`
 		`<property name="password" value="myPassword" />`
 	`</bean>`
+
+This code allows database pooling and defined "demo" as the database name together with the userName and Password. 
+
+
+Next, we have sessionFactory definition: 
+
+`<!-- Session Factory Declaration -->`
+	`<bean id="sessionFactory"`
+		`class="org.springframework.orm.hibernate4.LocalSessionFactoryBean">`
+		`<property name="dataSource" ref="dataSource" />`
+		`<property name="packagesToScan" value="com.entities" />`
+		`<property name="hibernateProperties">`
+			`<props>`
+				`<prop key="hibernate.dialect">org.hibernate.dialect.MySQLDialect</prop>`
+				`<prop key="hibernate.show_sql">true</prop>`
+				`<prop key="hibernate.enable_lazy_load_no_trans">true</prop>`
+				`<prop key="hibernate.default_schema">demo</prop>`
+				`<prop key="format_sql">true</prop>`
+				`<prop key="use_sql_comments">true</prop>`
+				`<!-- <prop key="hibernate.hbm2ddl.auto">create</prop> -->`
+			`</props>`
+		`</property>`
+	`</bean>`
+
+A session needs to know the database connection ( which we have already defined) 
+It then needs to know where the POJO's are located. 
+We then configure the hibernate properties: 
+1. Specify the dialect that Hibernate should use to construct SQL queries. 
+2. Show the SQL on the console. 
+3. 
+4. Specify the schema 
+5. 
+6. 
