@@ -71,7 +71,16 @@ Next, we have :
 
 This includes static resources like JavaScript or CSS or images in a JSP page.
 
-<mvc:resources mapping="/resources/**" location="/resources/" />
+`<mvc:resources mapping="/resources/**" location="/resources/" />`
 
 It scans for a CSS, JS, or an image inside the resources folder at the same level as WEB-INF. Put static resources like cs, js or images into this folder webapp\resources.
 
+
+Next, we have the DB configuration: 
+
+ ` <bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource">`
+		`<property name="driverClassName" value="com.mysql.jdbc.Driver" />`
+		`<property name="url" value="jdbc:mysql://localhost:3306/demo" />`
+		`<property name="username" value="imran" />`
+		`<property name="password" value="myPassword" />`
+	`</bean>`
