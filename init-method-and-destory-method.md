@@ -4,12 +4,13 @@ Instead of using Spring's predefined interface methods, you can instead create a
 
 `public class Square `
 `{ `
-      `String color ; `
 
-       `public String getColor() `
-       `{ `
-             `return color; `
-       `}`
+   `String color ; `
+
+    `public String getColor() `
+    `{ `
+         `return color; `
+     `}`
 
       `public void setColor() `
      `{ `
