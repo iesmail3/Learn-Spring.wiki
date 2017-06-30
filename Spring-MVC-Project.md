@@ -47,6 +47,31 @@ The dispatcher class is the front controller, the very first controller which de
 
 The second important thing is the ContextLoadListener. This class  is specifically in charge of bootstrapping (and orderly shutdown) the Spring ApplicationContext.
 
-The third important thing is the ApplicagtionContext. Under this tag, we specify an xml file which handles the code that is does not change frequently and that is to be used by the entire application. This includes, but not limited to, DB connection setting, session, etc. Next, will look at ApplicationContext file. 
+The third important thing is the ApplicationContext. Under this tag, we specify an xml file which handles the code that is does not change frequently and that is to be used by the entire application. This includes, but not limited to, DB connection setting, session, etc. Next, will look at** ApplicationContext** file. 
 
+
+### ApplicationContext
+
+The first thing we do here is specify autowiring. This basically allows use to use annotations and skip manual process of creating the beans in configuration file (Spring.xml).  
+
+`<!-- Enable autowire -->`
+ 	`<context:component-scan base-package="com" />`
+
+In short, component-scan is a helpful tag which allows a user to skip writing the code that manually creates the beans as well as the reference to any other beans. Annotations are a nice feature but by themselves they do nothing whatsoever. They just annotate stuff. You need a processing tool to find the annotations and do something with them. For more detailed info: refer [here. ](https://stackoverflow.com/a/7456501/3938789)
+
+The second tag in the Application context is the following: 
+
+`<mvc:annotation-driven />` 
+
+<mvc:annotation-driven /> declares explicit support for annotation-driven MVC controllers (i.e. @RequestMapping, @Controller, although support for those is the default behaviour), as well as adding support for declarative validation via @Valid and message body marshalling with @RequestBody/ResponseBody.
+
+
+Next, we have : 
+
+
+This includes static resources like JavaScript or CSS or images in a JSP page.
+
+<mvc:resources mapping="/resources/**" location="/resources/" />
+
+It scans for a CSS, JS, or an image inside the resources folder at the same level as WEB-INF. Put static resources like cs, js or images into this folder webapp\resources.
 
