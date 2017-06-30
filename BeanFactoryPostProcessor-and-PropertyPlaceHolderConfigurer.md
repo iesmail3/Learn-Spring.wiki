@@ -23,4 +23,23 @@ Two Steps to create BeanFactoryPostProcessor
 
 **PropertyPlaceHolderConfigurer** is an out of the box BeanFactoryPostProcessor provided by Spring. 
 
+1) Create a properties file and add your properties. Example: 
 
+ I created a shapeConfig.properties file with the following content: 
+
+ `Square.color = "blue" `
+
+
+2) Create a bean in the configuration file. 
+
+  ` <bean id="sqaure" class="shape.Sqaure"> `
+      `<property name="color" value="${square.color}"/> `
+   `</bean>`
+
+3) Define the PlaceHolderConfgurer bean in the config file as well. 
+   
+ `   <bean class = "org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" > `
+        <property name="locations" value="shapeConfig.properties" /> 
+     </bean>
+
+The code for the configurer will be executed before the bean factory get's executed. 
