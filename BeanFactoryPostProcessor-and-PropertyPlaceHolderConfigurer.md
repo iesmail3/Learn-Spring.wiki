@@ -37,9 +37,9 @@ Two Steps to create BeanFactoryPostProcessor
    `</bean>`
 
 3) Define the PlaceHolderConfgurer bean in the config file as well. 
-   
- `   <bean class = "org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" > `
-        <property name="locations" value="shapeConfig.properties" /> 
-     </bean>
+`   `
+ ``   <bean class = "org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" > ``
+        `<property name="locations" value="shapeConfig.properties" /> `
+     `</bean>`
 
 The code for the configurer will be executed before the bean factory get's executed. 
