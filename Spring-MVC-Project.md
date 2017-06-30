@@ -1,0 +1,52 @@
+### MVC in a Nut Shell 
+
+The Controller receives a request from the browser. It then calls the appropriate service to handle the request. The service returns a model. Controller then sends the model to the view to be rendered as HTML to the end user. 
+
+### The project 
+
+This project is a simple web app which performs CRUD operation on the user data. Technologies used: Spring MVC, JSON, Hibernate, MySQL. 
+
+Web.XML 
+
+`<web-app id="WebApp_ID" version="2.4" `
+	`xmlns="http://java.sun.com/xml/ns/j2ee" `
+	`xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" `
+	`xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee `
+	`http://java.sun.com/xml/ns/j2ee/web-app_2_4.xsd">`
+	
+  `<display-name>Archetype Created Web Application</display-name>`
+
+`<!--   you want to store data which is common for whole application and if it doesn't change frequently you can use <context-param> -->`
+	`<context-param>`
+	  	`<param-name>ApplicationContext</param-name>`
+	  	`<param-value>/WEB-INF/applicationContext.xml</param-value>`
+	 `</context-param>`
+	 
+`<!--  this is the servlet that handles that maps the web request to the appropritate controller method -->`
+  	`<servlet>`
+        `<servlet-name>SpringMVC</servlet-name>`
+        `<servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>`
+        `<load-on-startup>1</load-on-startup>`
+    `</servlet>`
+
+    `<servlet-mapping>`
+        `<servlet-name>SpringMVC</servlet-name>`
+        `<url-pattern>/</url-pattern>`
+    `</servlet-mapping>`
+    
+    `<listener>`
+    `<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>`
+	`</listener>`
+`</web-app>`
+
+
+### Explanation
+
+In the web.xml file, you tell Spring what do to when a request comes in by specifiying the servlet name and the servlet mapping. The servlet name is "SpringMVC" and it maps to the DispatcherClass, which is provided by Spring. 
+The dispatcher class is the front controller, the very first controller which decides which controller will handle the request via URI mapping. In the servlet mapping tag, I mapped the SpringMVC to "/". This means that if a user were to type in anything after "SpringMVC/", then the dispatcher will take care of that request by finding the appropriate controller. 
+
+The second important thing is the ContextLoadListener. This class  is specifically in charge of bootstrapping (and orderly shutdown) the Spring ApplicationContext.
+
+The third important thing is the ApplicagtionContext. Under this tag, we specify an xml file which handles the code that is does not change frequently and that is to be used by the entire application. This includes, but not limited to, DB connection setting, session, etc. Next, will look at ApplicationContext file. 
+
+
