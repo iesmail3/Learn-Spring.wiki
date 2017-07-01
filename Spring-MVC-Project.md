@@ -204,18 +204,23 @@ If you create the column as NOT NULL but don't tell JPA it's not null, JPA will 
 
 ### UserDAOImpl
 
-`@Service`
+`@Repository`
+`@Transactional`
+
 `public class UserDAOImpl implements UserDAO {`
 
   `@Autowired`
+
   `private SessionFactory sessionFactory;`
   
   `@Override`
+
   `public void insertUser(User user) {`
     `sessionFactory.getCurrentSession().save(user);`
   `}`
 
   `@Override`
+
   `public User getUserById(int userId) {`
     `return (User) sessionFactory.`
       `getCurrentSession().`
@@ -223,6 +228,7 @@ If you create the column as NOT NULL but don't tell JPA it's not null, JPA will 
   `}`
   
   `@Override`
+
   `public User getUser(String username) {`
     `Query query = sessionFactory.`
       `getCurrentSession().`
@@ -232,7 +238,9 @@ If you create the column as NOT NULL but don't tell JPA it's not null, JPA will 
   `}`
   
   `@Override`
+
   `@SuppressWarnings("unchecked")`
+
   `public List<User> getUsers() {`
     `Criteria criteria = sessionFactory.`
       `getCurrentSession().`
@@ -241,4 +249,6 @@ If you create the column as NOT NULL but don't tell JPA it's not null, JPA will 
   `}`
 
 `}`
+
+@Repository – annotate classes at persistence layer, which will act as database repository.
 
