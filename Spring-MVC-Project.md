@@ -47,7 +47,7 @@ The dispatcher class is the front controller, the very first controller which de
 
 The second important thing is the ContextLoadListener. This class  is specifically in charge of bootstrapping (and orderly shutdown) the Spring ApplicationContext.
 
-The third important thing is the ApplicationContext. Under this tag, we specify an xml file which handles the code that is does not change frequently and that is to be used by the entire application. This includes, but not limited to, DB connection setting, session, etc. Next, will look at** ApplicationContext** file. 
+The third important thing is the ApplicationContext. Under this tag, we specify an xml file which handles the code that is does not change frequently and that is to be used by the entire application. This includes, but not limited to, DB connection setting, session, etc. Next, will look at ** ApplicationContext** file. 
 
 
 ### ApplicationContext
