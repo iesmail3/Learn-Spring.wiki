@@ -113,7 +113,20 @@ It then needs to know where the POJO's are located.
 We then configure the hibernate properties: 
 1. Specify the dialect that Hibernate should use to construct SQL queries. 
 2. Show the SQL on the console. 
-3. 
+. Lazy Loading simply means loading data you need currently instead of loading whole bunch of data at once which you won't use now. Thereby making application load time faster than usual.Lazy fetching decides whether to load child objects while loading the Parent Object. Lazy = true (means not to load child). By default the lazy loading of the child objects is true.
 4. Specify the schema 
-5. 
-6. 
+5. Format the generated SQL statement to make it more readable, but takes up more screen space. :)
+6. Hibernate will put comments inside all generated SQL statements to hint what’s the generated SQL trying to do. 
+
+Next, we specify the transaction manager ( Who will take care of the CRUD operations). 
+
+	`<tx:annotation-driven transaction-manager="transactionManager" />`
+	
+	 `<bean id="transactionManager"`
+        `class="org.springframework.orm.hibernate4.HibernateTransactionManager">`
+        `<property name="sessionFactory" ref="sessionFactory" />`
+    `</bean>`
+    
+The tx annotation for transaction manager allows you to use the @Transactional annotation, which basically saves you from writing more code to when dealing with transactions. More info [here ](https://stackoverflow.com/a/21625428/3938789)
+
+There is also a transactionManager bean. This bean is the Spring Hibernate transaction manager that will handle transaction related boilerplate code and wiring for us. We needed to define the session factory that the transaction manager will use to create sessions. 
