@@ -130,3 +130,73 @@ Next, we specify the transaction manager ( Who will take care of the CRUD operat
 The tx annotation for transaction manager allows you to use the @Transactional annotation, which basically saves you from writing more code to when dealing with transactions. More info [here ](https://stackoverflow.com/a/21625428/3938789)
 
 There is also a transactionManager bean. This bean is the Spring Hibernate transaction manager that will handle transaction related boilerplate code and wiring for us. We needed to define the session factory that the transaction manager will use to create sessions. 
+
+
+### Structure of the MVC project 
+
+This MVC project is structured as seen below: 
+
+1. The Controller class called UserController.java. 
+2. UserDAO Interface and UserDAOImpl -> This is the Data access layer. The interface provides the necessary methods to communicate with the DB and the class impplements the interface and overrides the methods. 
+3. UserService interface and UserServiceImpl. This is the service layer. It is in this layer that the business logic resides. Since this is a simple application, the UserServiceImpl does not contain the code for business logic. It simply calls the DAO methods. 
+
+### User.java (Entity class) 
+
+`@Entity`
+`@Table(name="USER")`
+`public class User {`
+
+  `@Id`
+  `@GeneratedValue(strategy = GenerationType.AUTO)`
+  `@Column(name="ID", nullable = false)`
+  `private int id;`
+  
+  `@Column(name="USERNAME", nullable = false)`
+  `private String username;`
+  
+  `@Column(name="NAME", nullable = false)`
+  `private String name;`
+  
+  `public int getId() {`
+    `return id;`
+  `}`
+  
+  `public void setId(int id) {`
+    `this.id = id;`
+  `}`
+
+  `public String getUsername() {`
+    `return username;`
+  `}`
+  
+  `public void setUsername(String username) {`
+    `this.username = username;`
+  `}`
+  
+  `public String getName() {`
+    `return name;`
+  `}`
+  
+  `public void setName(String name) {`
+    `this.name = name;`
+  `}`
+  
+`}`
+
+
+**nullable = false **  **: Why is it important ?**
+
+If you create the column as NOT NULL but don't tell JPA it's not null, JPA will assume that null values are OK. When you try to save an object with nulls, it'll proceed to send that to the DB and you'll get a DB level error. This increases log spam in the database and it's much harder to determine from the error which column(s) of which table(s) were the problem, let alone map them back to their JPA names.
+
+### userDAO.java
+
+`public interface UserDAO {`
+
+  `void insertUser(User user);`
+  
+  `User getUserById(int userId);`
+  
+  `User getUser(String username);`
+  
+  `List<User> getUsers();`
+`}`
