@@ -206,49 +206,34 @@ If you create the column as NOT NULL but don't tell JPA it's not null, JPA will 
 
 `@Repository`
 `@Transactional`
+`public class UserDAOImpl implements UsersDao{`
 
-`public class UserDAOImpl implements UserDAO {`
+	`@Autowired`
+	`SessionFactory session;`
+	
+	`public boolean saveOrUpdate(Users users) {`
+		`// TODO Auto-generated method stub`
+		`session.getCurrentSession().saveOrUpdate(users);`
+		`return true;`
+	`}`
 
-  `@Autowired`
+	`public List<Users> list() {`
+		`return session.getCurrentSession().createQuery("from Users").list();`
+	`}`
 
-  `private SessionFactory sessionFactory;`
-  
-  `@Override`
-
-  `public void insertUser(User user) {`
-    `sessionFactory.getCurrentSession().save(user);`
-  `}`
-
-  `@Override`
-
-  `public User getUserById(int userId) {`
-    `return (User) sessionFactory.`
-      `getCurrentSession().`
-      `get(User.class, userId);`
-  `}`
-  
-  `@Override`
-
-  `public User getUser(String username) {`
-    `Query query = sessionFactory.`
-      `getCurrentSession().`
-      `createQuery("from User where username = :username");`
-    `query.setParameter("username", username);`
-    `return (User) query.list().get(0);`
-  `}`
-  
-  `@Override`
-
-  `@SuppressWarnings("unchecked")`
-
-  `public List<User> getUsers() {`
-    `Criteria criteria = sessionFactory.`
-      `getCurrentSession().`
-      `createCriteria(User.class);`
-    `return criteria.list();`
-  `}`
-
+	`public boolean delete(Users users) {`
+		`try{`
+			`session.getCurrentSession().delete(users);`
+		`}catch(Exception ex){`
+			`return false;`
+		`}`
+		
+		`return true;`
+	`}`
+	
+	
 `}`
+
 
 @Repository – annotate classes at persistence layer, which will act as database repository.
 
