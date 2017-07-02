@@ -282,7 +282,7 @@ If you create the column as NOT NULL but don't tell JPA it's not null, JPA will 
 
 **@Service** - @Service annotation is used in your service layer and annotates classes that perform service tasks, often you don't use it but in many case you use this annotation to represent a best practice. For example, you could directly call a DAO class to persist an object to your database but this is horrible. It is pretty good to call a service class that calls a DAO. This is a good thing to perform the separation of concerns pattern.
 
-users.jsp 
+### user.jsp 
 
 This class is the VIEW or Presentation layer.
 
@@ -369,7 +369,7 @@ This class is the VIEW or Presentation layer.
 `</html>`
 
 
-When the dispatcher servlet receives this URL : **http://localhost:8080/SpringMVC/users/page** , it invokes the Controller. The controller maps the URL and renders the users.jsp page. When this page is rendered, there is a method that is called when this page loads ( **onload = load()**). This method populates the table with the data. 
+When the dispatcher servlet receives this URL : **http://localhost:8080/SpringMVC/user/page** , it invokes the Controller. The controller maps the URL and renders the users.jsp page. When this page is rendered, there is a method that is called when this page loads ( **onload = load()**). This method populates the table with the data. 
 
 So, how does it load the data? 
 
@@ -399,3 +399,84 @@ This methods creates a map and adds the data together with other information suc
 Just like the load method, the submit and delete method also work the same way. 
 
 A slightly tricky part is the edit method. When you click on the edit link in the UI, the edit method is invoked and all it does is set the value of the row you selected in the text boxes. Then after you edit the values and hit the submit button. The saveOrUpdate method is called. This method, as we mentioned earlier, takes care of both save and update requests. 
+
+### UserController.java 
+
+
+`@Controller`
+`@RequestMapping("user")`
+`public class UsersController {`
+	
+	`@Autowired`
+	`UsersService userServices;`
+	
+	`@RequestMapping(value="/page", method = RequestMethod.GET)`
+	`public ModelAndView getPage(){`
+		`ModelAndView view =new ModelAndView("user");`
+		`return view;`
+	`}`
+	
+	`@RequestMapping(value="/saveOrUpdate", method=RequestMethod.POST)`
+	`public @ResponseBody Map<String,Object> getSaved(Users user){`
+		`Map<String,Object> map = new HashMap<String,Object>();`
+		
+		`if(userServices.saveOrUpdate(user)){`
+			`map.put("status","200");`
+			`map.put("message","Your record have been saved successfully");`
+		`}`
+		
+		`return map;`
+	`}`
+	
+	
+	`@RequestMapping(value="/list", method=RequestMethod.POST)`
+	`public @ResponseBody Map<String,Object> getAll(User user){`
+		`Map<String,Object> map = new HashMap<String,Object>();`
+	
+			`List<Users> list = userServices.list();`
+			
+			`if (list != null){`
+				`map.put("status","200");`
+				`map.put("message","Data found");`
+				`map.put("data", list);`
+			`}else{`
+				`map.put("status","404");`
+				`map.put("message","Data not found");`
+				
+			`}`
+		
+		`return map;`
+	`}`
+	
+	
+	`@RequestMapping(value="/delete", method=RequestMethod.POST)`
+	`public @ResponseBody Map<String,Object> delete(User user){`
+		`Map<String,Object> map = new HashMap<String,Object>();`
+		
+		`if(userServices.delete(user)){`
+			`map.put("status","200");`
+			`map.put("message","Your record have been deleted successfully");`
+		`}`
+		
+		`return map;`
+	`}`
+`}`
+
+
+Click [here](https://stackoverflow.com/a/5055390/3938789) for an explanation of ModelView class.
+
+
+### SpringMVC-servlet.xml 
+
+` <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">`
+      `<property name="prefix" value="/WEB-INF/views/" />`
+      `<property name="suffix" value=".jsp" />`
+   `</bean>`
+
+This xml file contains the above bean definition. What this does is defines the path for the views as well as the suffix of the view. As a result, you dont have to write the whole path and the suffix in the controller: 
+
+`ModelAndView view =new ModelAndView("user");`
+
+Instead of 
+
+`ModelAndView view =new ModelAndView("/WEB-INF/views/user.jsp");`
