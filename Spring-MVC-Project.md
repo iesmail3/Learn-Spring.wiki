@@ -205,25 +205,27 @@ If you create the column as NOT NULL but don't tell JPA it's not null, JPA will 
 ### UserDAOImpl
 
 `@Repository`
+
 `@Transactional`
+
 `public class UserDAOImpl implements UsersDao{`
 
 	`@Autowired`
 	`SessionFactory session;`
 	
-	`public boolean saveOrUpdate(Users users) {`
+	`public boolean saveOrUpdate(User user) {`
 		`// TODO Auto-generated method stub`
-		`session.getCurrentSession().saveOrUpdate(users);`
+		`session.getCurrentSession().saveOrUpdate(user);`
 		`return true;`
 	`}`
 
 	`public List<Users> list() {`
-		`return session.getCurrentSession().createQuery("from Users").list();`
+		`return session.getCurrentSession().createQuery("from User").list();`
 	`}`
 
-	`public boolean delete(Users users) {`
+	`public boolean delete(User user) {`
 		`try{`
-			`session.getCurrentSession().delete(users);`
+			`session.getCurrentSession().delete(user);`
 		`}catch(Exception ex){`
 			`return false;`
 		`}`
@@ -235,5 +237,165 @@ If you create the column as NOT NULL but don't tell JPA it's not null, JPA will 
 `}`
 
 
-@Repository – annotate classes at persistence layer, which will act as database repository.
+**@Repository** – annotate classes at persistence layer, which will act as database repository.
 
+**@Autowired** - SessionsFactory is already configured in the Application Context. So, we just autowire it here. 
+
+**SessionFactory** - Hibernate SessionFactory is the factory class through which we get sessions and perform database operations.
+
+**Hibernate saveOrUpdate**  - results into insert or update queries based on the provided data. If the data is present in the database, update query is executed. Hibernate looks at the @Id variable that you’ve defined in the User class! If there’s an actual ID value assigned to your object, then that means it must already exist in the database and therefore this operation should be an UPDATE… if there’s no ID valued populated in the Userobject (i.e. it’s null), then it should be a new row and it performs an INSERT.
+
+**CreateQuery** - Allows you to write a shorthand version of your SQL ( i.e, without select * )  in the case of fetching whole table. 
+
+### UserService Interface
+
+`public interface UserService {`
+	`public boolean saveOrUpdate(User user);`
+	`public List<User> list();`
+	`public boolean delete(User user);`
+`}`
+
+
+### UserServiceImpl 
+
+`@Service`
+`public class UsersServiceImpl implements UserService{`
+
+	`@Autowired`
+	`UserDao userDao;`
+	
+	`public boolean saveOrUpdate(User user) {`
+		`return userDao.saveOrUpdate(user);`
+	`}`
+
+	`public List<User> list() {`
+		`// TODO Auto-generated method stub`
+		`return userDao.list();`
+	`}`
+
+	`public boolean delete(User user) {`
+		`// TODO Auto-generated method stub`
+		`return userDao.delete(user);`
+	`}	`
+	
+`}`
+
+**@Service** - @Service annotation is used in your service layer and annotates classes that perform service tasks, often you don't use it but in many case you use this annotation to represent a best practice. For example, you could directly call a DAO class to persist an object to your database but this is horrible. It is pretty good to call a service class that calls a DAO. This is a good thing to perform the separation of concerns pattern.
+
+users.jsp 
+
+This class is the VIEW or Presentation layer.
+
+`<%@ page language="java" contentType="text/html; charset=ISO-8859-1"`
+    `pageEncoding="ISO-8859-1"%>`
+`<!DOCTYPE html>`
+`<html>`
+
+`<head>`
+`<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">`
+`<link rel="stylesheet" href="main.css">`
+`<title>Users</title>`
+`<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.2/jquery.min.js"></script>`
+`</head>`
+`<body onload="load();">`
+
+		`<input type="hidden" id="user_id">`
+		`Name: <input type="text" id="name" required="required" name="user_name"><br>`
+		`Email: <input type="email" id="email" required="required" name="email"><br>`
+		`<button onclick="submit();">Submit</button>`
+	
+	
+
+		`<table id="table" border=1>`
+			`<tr> <th> Name </th> <th> Email </th> <th> Edit </th> <th> Delete </th> </tr>`
+		
+		`</table>`
+			
+	
+	`<script type="text/javascript">`
+	`data = "";`
+	`submit = function(){`
+		 
+			`$.ajax({`
+				`url:'saveOrUpdate',`
+				`type:'POST',`
+				`data:{user_id:$("#user_id").val(),user_name:$('#name').val(),email:$('#email').val()},`
+				`success: function(response){`
+						`alert(response.message);`
+						`load();		`
+				`}				`
+			`});			`
+	`}`
+	
+	`delete_ = function(id){		 `
+		 `$.ajax({`
+			`url:'delete',`
+			`type:'POST',`
+			`data:{user_id:id},`
+			`success: function(response){`
+					`alert(response.message);`
+					`load();`
+			`}				`
+		`});`
+`}`
+	
+
+	`edit = function (index){`
+		`$("#user_id").val(data[index].user_id);`
+		`$("#name").val(data[index].user_name);`
+		`$("#email").val(data[index].email);`
+		
+	`}`
+	
+	
+	`load = function(){	`
+		`$.ajax({`
+			`url:'list',`
+			`type:'POST',`
+			`success: function(response){`
+					`data = response.data;`
+					`$('.tr').remove();`
+					`for(i=0; i<response.data.length; i++){					`
+						`$("#table").append("<tr class='tr'> <td> "+response.data[i].user_name+" </td> <td> "+response.data[i].email+" </td> <td> <a href='#' onclick= edit("+i+");> Edit </a>  </td> </td> <td> <a href='#' onclick='delete_("+response.data[i].user_id+");'> Delete </a>  </td> </tr>");`
+					`}			`
+			`}				`
+		`});`
+		
+	`}`
+		
+	`</script>`
+	
+`</body>`
+`</html>`
+
+
+When the dispatcher servlet receives this URL : **http://localhost:8080/SpringMVC/users/page** , it invokes the Controller. The controller maps the URL and renders the users.jsp page. When this page is rendered, there is a method that is called when this page loads ( **onload = load()**). This method populates the table with the data. 
+
+So, how does it load the data? 
+
+The load method contains a parameter called URL which has the value of list. It also has a parameter called type with value POST. These two values are mapped in the Controller class. If a match is found, then that method in Controller class is executed: 
+
+`@RequestMapping(value="/list", method=RequestMethod.POST)`
+	`public @ResponseBody Map<String,Object> getAll(Users users){`
+		`Map<String,Object> map = new HashMap<String,Object>();`
+	
+			`List<Users> list = userServices.list();`
+			
+			`if (list != null){`
+				`map.put("status","200");`
+				`map.put("message","Data found");`
+				`map.put("data", list);`
+			`}else{`
+				`map.put("status","404");`
+				`map.put("message","Data not found");`
+				
+			`}`
+		
+		`return map;`
+	`}`
+
+This methods creates a map and adds the data together with other information such as status message and a success or error number. Notice that there is one key in the map called "data". This key is used by the load method in the ajax response to fetch the User data. 
+
+Just like the load method, the submit and delete method also work the same way. 
+
+A slightly tricky part is the edit method. When you click on the edit link in the UI, the edit method is invoked and all it does is set the value of the row you selected in the text boxes. Then after you edit the values and hit the submit button. The saveOrUpdate method is called. This method, as we mentioned earlier, takes care of both save and update requests. 
