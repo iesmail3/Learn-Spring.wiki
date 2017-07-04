@@ -1,6 +1,6 @@
 ### MVC in a Nut Shell 
 
-The Controller receives a request from the browser. It then calls the appropriate service to handle the request. The service returns a model. Controller then sends the model to the view to be rendered as HTML to the end user. 
+After receiving an HTTP request, DispatcherServlet consults the HandlerMapping (configuration files) to call the appropriate Controller. The Controller takes the request and calls the appropriate service methods and set model data and then returns view name to the DispatcherServlet. The DispatcherServlet will take help from ViewResolver to pickup the defined view for the request. Once view is finalized, The DispatcherServlet passes the model data to the view which is finally rendered on the browser. 
 
 ### The project 
 
