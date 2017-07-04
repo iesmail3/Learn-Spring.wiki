@@ -40,7 +40,7 @@ This project is a simple web app which performs CRUD operation on the user data.
 `</web-app>`
 
 
-### Explanation of Web.xml 
+### Explanation of Web.xml (Deployment Descriptor) 
 
 In the web.xml file, you tell Spring what do to when a request comes in by specifiying the servlet name and the servlet mapping. The servlet name is "SpringMVC" and it maps to the DispatcherClass, which is provided by Spring. 
 The dispatcher class is the front controller, the very first controller which decides which controller will handle the request via URI mapping. In the servlet mapping tag, I mapped the SpringMVC to "/". This means that if a user were to type in anything after "SpringMVC/", then the dispatcher will take care of that request by finding the appropriate controller. 
