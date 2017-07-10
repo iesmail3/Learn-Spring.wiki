@@ -1,0 +1,1 @@
+[Learn about CSRF here](https://docs.spring.io/spring-security/site/docs/current/reference/html/csrf.html)
