@@ -61,4 +61,43 @@ Here is the magic: there's a new element for configuring the security, something
 
 `<http auto-config="true" use-expressions="true"> `
 
-Above code will be in the application context. 
+Above security bean code will be in the application context. 
+
+
+### 3) ApplicationContext.xml 
+
+`<security:http auto-config="true">`
+        `<security:intercept-url pattern="/admin/**" access="ROLE_USER" />`
+        `<security:form-login`
+            `login-page="/login"`
+            `default-target-url="/admin/"`
+            `authentication-failure-url="/login?error"`
+            `username-parameter="username"`
+            `password-parameter="password" />`
+        `<security:logout`
+            `logout-success-url="/login?logout" />`
+    `</security:http>`
+
+    `<security:authentication-manager>`
+        `<security:authentication-provider>`
+            `<security:jdbc-user-service data-source-ref="dataSource"`
+                                        `authorities-by-username-query="SELECT username, authority From authorities WHERE username = ?"`
+                                        `users-by-username-query="SELECT username, password, enabled FROM users WHERE username = ?" />`
+        `</security:authentication-provider>`
+    `</security:authentication-manager>`
+
+
+**Explanation: **
+
+`<http auto-config='true'>`
+    `<intercept-url pattern="/admin/**" access="ROLE_USER" />`
+  `</http>`
+  
+Which says that we want URLs that start with /admin  within our application to be secured, requiring the role ROLE_USER to access them.
+
+**login-page** – the custom login page
+**default-target-url** – the landing page after a successful login
+**authentication-failure-url** – the landing page after an unsuccessful login
+**username-parameter="username**  - parameter to be used in the SQL query for authentication 
+**password-parameter="password** - parameter to be used in the SQL query for authentication 
+
