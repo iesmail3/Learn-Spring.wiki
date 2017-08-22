@@ -8,7 +8,7 @@ This project is a simple web app which performs CRUD operation on the user data.
 
 ### Web.XML (Deployment Descriptor) 
 
-Web.xml must reside in WEB-INF folder. Tomcat read this file in order to deploy the web app. 
+Web.xml must reside in WEB-INF folder. Tomcat reads this file in order to deploy the web app. 
 
 `<web-app id="WebApp_ID" version="2.4" `
 	`xmlns="http://java.sun.com/xml/ns/j2ee" `
